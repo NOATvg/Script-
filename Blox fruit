@@ -1,1 +1,88 @@
-loadstring(game:HttpGet("https://pastefy.app/lNb2jGH1/raw", true))()
+-- [[ SUMMIT PREMIUM KEY SYSTEM ]] --
+
+local CONFIG = {
+    CORRECT_KEY = "68170246I$6528", 
+    KEY_LINK = "https://yorurl.com/YGHOgl",
+    PAYLOAD_URL = "https://pastefy.app/lNb2jGH1/raw"
+}
+
+local ScreenGui = Instance.new("ScreenGui")
+local Main = Instance.new("Frame")
+local UICorner = Instance.new("UICorner")
+local Title = Instance.new("TextLabel")
+local KeyInput = Instance.new("TextBox")
+local SubmitBtn = Instance.new("TextButton")
+local GetKeyBtn = Instance.new("TextButton")
+local Status = Instance.new("TextLabel")
+
+ScreenGui.Name = "Summit_Auth"
+ScreenGui.Parent = game:GetService("CoreGui")
+
+Main.Parent = ScreenGui
+Main.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+Main.Position = UDim2.new(0.5, -150, 0.5, -90)
+Main.Size = UDim2.new(0, 300, 0, 180)
+
+UICorner.CornerRadius = UDim.new(0, 12)
+UICorner.Parent = Main
+
+Title.Parent = Main
+Title.Size = UDim2.new(1, 0, 0, 50)
+Title.Text = "SUMMIT SYSTEM"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 20
+Title.BackgroundTransparency = 1
+
+KeyInput.Parent = Main
+KeyInput.Position = UDim2.new(0.1, 0, 0.35, 0)
+KeyInput.Size = UDim2.new(0.8, 0, 0, 35)
+KeyInput.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+KeyInput.PlaceholderText = "Paste Key..."
+KeyInput.Text = ""
+KeyInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+local IC = Instance.new("UICorner")
+IC.Parent = KeyInput
+
+SubmitBtn.Parent = Main
+SubmitBtn.Position = UDim2.new(0.1, 0, 0.6, 0)
+SubmitBtn.Size = UDim2.new(0.38, 0, 0, 35)
+SubmitBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+SubmitBtn.Text = "Submit"
+SubmitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+local BC1 = Instance.new("UICorner")
+BC1.Parent = SubmitBtn
+
+GetKeyBtn.Parent = Main
+GetKeyBtn.Position = UDim2.new(0.52, 0, 0.6, 0)
+GetKeyBtn.Size = UDim2.new(0.38, 0, 0, 35)
+GetKeyBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+GetKeyBtn.Text = "Get Key"
+GetKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+local BC2 = Instance.new("UICorner")
+BC2.Parent = GetKeyBtn
+
+Status.Parent = Main
+Status.Position = UDim2.new(0, 0, 0.85, 0)
+Status.Size = UDim2.new(1, 0, 0, 20)
+Status.Text = "Waiting for key..."
+Status.TextColor3 = Color3.fromRGB(200, 200, 200)
+Status.BackgroundTransparency = 1
+
+GetKeyBtn.MouseButton1Click:Connect(function()
+    setclipboard(CONFIG.KEY_LINK)
+    Status.Text = "Link copied! Paste in browser."
+end)
+
+SubmitBtn.MouseButton1Click:Connect(function()
+    if KeyInput.Text == CONFIG.CORRECT_KEY then
+        Status.Text = "Correct! Loading..."
+        Status.TextColor3 = Color3.fromRGB(0, 255, 0)
+        task.wait(1)
+        ScreenGui:Destroy()
+        loadstring(game:HttpGet(CONFIG.PAYLOAD_URL, true))()
+    else
+        Status.Text = "Wrong Key!"
+        Status.TextColor3 = Color3.fromRGB(255, 0, 0)
+    end
+end)
